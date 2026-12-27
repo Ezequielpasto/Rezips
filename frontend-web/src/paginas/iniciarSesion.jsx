@@ -107,6 +107,7 @@ function IniciarSesion() {
             </form>
 
             <p>¿No tienes una cuenta? <Link to="/registro">Create una cuenta</Link></p>
+            <Link to="/principal">Entrar sin iniciar sesión</Link>
         </div>
     )
 }
