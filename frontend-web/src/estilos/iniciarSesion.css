@@ -87,6 +87,17 @@
     text-decoration: underline;
 }
 
+.sinInicio{
+    color: #208AEF;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.sinInicio:hover{
+    text-decoration: underline;
+}
+
 /* Tablets */
 @media (max-width: 768px) {
     .inicio {

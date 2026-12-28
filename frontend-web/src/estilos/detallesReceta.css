@@ -249,6 +249,14 @@
     background-color: #995510;
 }
 
+.botonEnviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
 .todosLosComentarios {
     align-self: stretch;
     width: 100%;

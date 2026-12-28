@@ -6,7 +6,7 @@ import Notificacion from '../componentes/notificacion'
 import Confirmacion from '../componentes/confirmacion'
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { Star, Heart, Bookmark, Timer, Utensils, MessageCircle, Trash } from 'lucide-react'
+import { Star, Heart, Bookmark, Timer, Utensils, MessageCircle, Trash, LockKeyhole } from 'lucide-react'
 import API_URL from '../config/api';
 
 function DetallesReceta() {
@@ -633,7 +633,7 @@ function DetallesReceta() {
                             onClick={NuevoComentario}
                             disabled={enviandoComentario}
                         >
-                            {enviandoComentario ? 'Enviando...' : 'Enviar'}
+                            {enviandoComentario ? 'Enviando...' : usuario ? 'Enviar' : <><LockKeyhole/> Enviar</>}
                         </button>
                     </div>
 

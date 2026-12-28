@@ -107,6 +107,12 @@ function IniciarSesion() {
             </form>
 
             <p>¿No tienes una cuenta? <Link to="/registro">Create una cuenta</Link></p>
+            <Link
+                className='sinInicio'
+                to="/principal"
+                onClick={() => localStorage.setItem('usuario', JSON.stringify(false))}>
+                Entrar sin iniciar sesión
+            </Link>
         </div>
     )
 }

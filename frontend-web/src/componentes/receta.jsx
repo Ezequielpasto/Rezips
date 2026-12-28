@@ -98,72 +98,75 @@ function Receta({ id, imagen, nombre, categoria, creador, cantIngredientes, dura
     }
 
     return (
-        <article className='receta' onClick={() => navegar(`/receta/${id}`)}>
+        <>
             <Notificacion
-                mensaje={notificacion?.mensaje}
-                tipo={notificacion?.tipo}
-                onCerrar={CerrarNotificacion}
-            />
+                    mensaje={notificacion?.mensaje}
+                    tipo={notificacion?.tipo}
+                    onCerrar={CerrarNotificacion}
+                />
+            
+            <article className='receta' onClick={() => navegar(`/receta/${id}`)}>
 
-            <div className='imagen'>
-                <div className='encabezadoReceta'>
-                    <h2>{nombre}</h2>
-                    <p>{categoria}</p>
+                <div className='imagen'>
+                    <div className='encabezadoReceta'>
+                        <h2>{nombre}</h2>
+                        <p>{categoria}</p>
+                    </div>
+
+                    <div className='creadorReceta'>
+                        <p> {creador?.nombre} {creador?.apellido} </p>
+                    </div>
+
+                    <img src={imagen} alt={nombre}/>
                 </div>
 
-                <div className='creadorReceta'>
-                    <p> {creador?.nombre} {creador?.apellido} </p>
-                </div>
+                <div className='informacion'>
+                    <div className="estrellas">
+                        {promedio === 0 ?
+                            <p>Sin calificar</p> :
+                            [1, 2, 3, 4, 5].map((estrella) => (
+                                <Star
+                                    key={estrella}
+                                    size={18}
+                                    color={estrella <= Math.round(promedio) ? "gold" : "gray"}
+                                    fill={estrella <= Math.round(promedio) ? "gold" : "none"}
+                                />
+                            ))
+                        }
+                    </div>
 
-                <img src={imagen} alt={nombre}/>
-            </div>
+                    <p><Carrot size={30} /> {cantIngredientes}</p>
+                    <p><Timer size={30} /> {duracion}</p>
+                    <p><Utensils size={30} /> {porciones}</p>
 
-            <div className='informacion'>
-                <div className="estrellas">
-                    {promedio === 0 ?
-                        <p>Sin calificar</p> :
-                        [1, 2, 3, 4, 5].map((estrella) => (
-                            <Star
-                                key={estrella}
-                                size={18}
-                                color={estrella <= Math.round(promedio) ? "gold" : "gray"}
-                                fill={estrella <= Math.round(promedio) ? "gold" : "none"}
-                            />
-                        ))
-                    }
-                </div>
-
-                <p><Carrot size={30} /> {cantIngredientes}</p>
-                <p><Timer size={30} /> {duracion}</p>
-                <p><Utensils size={30} /> {porciones}</p>
-
-                <div className='acciones'>
-                    <button type='button' onClick={(event) => {
-                        event.stopPropagation()
-                        AlternarMeGusta()
-                        }}
-                    >
-                        <Heart
-                            color={usuarioDioMeGusta ? "red" : "black"}
-                            fill={usuarioDioMeGusta ? "red" : "none"}
-                        />
-                        {listaMeGusta.length}
-                    </button>
-
-                    <button type='button' onClick={(event) => {
+                    <div className='acciones'>
+                        <button type='button' onClick={(event) => {
                             event.stopPropagation()
-                            AlternarGuardados()
-                        }}
-                    >
-                        <Bookmark
-                            color={usuarioGuardo ? "yellow" : "black"}
-                            fill={usuarioGuardo ? "yellow" : "none"}
-                        />
-                        {listaGuardados.length}
-                    </button>
+                            AlternarMeGusta()
+                            }}
+                        >
+                            <Heart
+                                color={usuarioDioMeGusta ? "red" : "black"}
+                                fill={usuarioDioMeGusta ? "red" : "none"}
+                            />
+                            {listaMeGusta.length}
+                        </button>
+
+                        <button type='button' onClick={(event) => {
+                                event.stopPropagation()
+                                AlternarGuardados()
+                            }}
+                        >
+                            <Bookmark
+                                color={usuarioGuardo ? "yellow" : "black"}
+                                fill={usuarioGuardo ? "yellow" : "none"}
+                            />
+                            {listaGuardados.length}
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </article>
+            </article>
+        </>
     )
 }
 
